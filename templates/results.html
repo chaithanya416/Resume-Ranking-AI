@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block content %}
+<div class="page-title"><p class="eyebrow">SCREENING RESULTS</p><h1>{{ job.title }}</h1><p>Required skills: {{ job.required_skills }}</p></div>
+<div class="section-head"><div><h2>Candidate ranking</h2><p class="muted">Sorted by overall weighted score, highest first.</p></div><a class="btn secondary" href="{{ url_for('export',job_id=job.id) }}">Export shortlist CSV ↓</a></div>
+{% if candidates %}<div class="candidate-list">{% for c in candidates %}
+<article class="candidate panel"><div class="candidate-top"><div><span class="rank">#{{ loop.index }}</span><h3>{{ c.name }}</h3><small>{{ c.email or "Email not detected" }} · {{ c.filename }}</small></div>
+<div class="score"><strong>{{ "%.1f"|format(c.total_score) }}%</strong><small>Overall match</small></div></div>
+<div class="meter"><i style="width:{{ c.total_score }}%"></i></div>
+<div class="score-grid">{% for label,value in [('Skills',c.skill_score),('Experience',c.experience_score),('Education',c.education_score),('Certifications',c.certification_score),('Projects',c.project_score)] %}
+<div><small>{{ label }}</small><b>{{ "%.0f"|format(value) }}%</b></div>{% endfor %}</div>
+<div class="explain"><div><b class="good">Matching strengths</b><p>{{ c.matched_skills or "No required skills matched." }}</p></div>
+<div><b class="bad">Missing / weak requirements</b><p>{{ c.missing_skills or "No missing required skills detected." }}</p></div></div>
+<details><summary>View extracted candidate profile</summary><p><b>Education:</b> {{ c.education or "Not detected" }}</p><p><b>Skills:</b> {{ c.skills or "Not detected" }}</p><p><b>Experience:</b> {{ c.experience_years }} years (resume text estimate)</p><p><b>Certifications:</b> {{ c.certifications or "Not detected" }}</p><p><b>Projects:</b> {{ c.projects or "Not detected" }}</p></details>
+<form method="post" action="{{ url_for('shortlist',candidate_id=c.id) }}"><button class="btn {{ 'selected' if c.shortlisted else 'secondary' }}" type="submit">{{ '✓ Shortlisted' if c.shortlisted else '+ Add to shortlist' }}</button></form>
+</article>{% endfor %}</div>{% else %}<div class="empty"><h3>No readable resumes were processed</h3><p>Check the uploaded file type and whether the PDF contains selectable text.</p></div>{% endif %}
+{% endblock %}

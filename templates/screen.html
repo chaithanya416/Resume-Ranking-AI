@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block content %}
+<div class="page-title"><p class="eyebrow">NEW SCREENING</p><h1>Set up a candidate search</h1><p>One job description is used to evaluate the uploaded resume batch.</p></div>
+<form class="panel form" method="post" enctype="multipart/form-data">
+<label>Job title<input name="job_title" placeholder="e.g. Python Developer" required></label>
+<label>Job description<textarea name="job_description" rows="7" placeholder="Paste responsibilities, qualifications and required skills. Include skill names such as Python, SQL, Flask, AWS..." required></textarea></label>
+<div class="two"><label>Minimum experience (years)<input type="number" name="min_experience" min="0" max="50" step="0.5" value="0"></label>
+<label>Resume files (PDF or DOCX)<input type="file" name="resumes" accept=".pdf,.docx" multiple required><small>Maximum total upload: configured in .env (default 10 MB).</small></label></div>
+<h3>Scoring weights</h3><p class="muted">Starting values follow your project report. You may adjust them; the system normalizes their total.</p>
+<div class="weights">{% for key,value in weights.items() %}<label>{{ key|capitalize }}<input type="number" name="w_{{ key }}" min="0" max="100" value="{{ value }}"></label>{% endfor %}</div>
+<button class="btn" type="submit">Analyze and rank resumes →</button>
+</form>{% endblock %}

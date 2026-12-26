@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block content %}
+<section class="hero"><div><p class="eyebrow">RECRUITER WORKSPACE</p><h1>Smarter resume screening.<br><span>Clearer candidate insights.</span></h1>
+<p>Upload resumes, compare them with a job description and review explainable candidate rankings.</p>
+<a class="btn" href="{{ url_for('screen') }}">Start screening →</a></div><div class="hero-mark">AI</div></section>
+<div class="stats"><div class="stat"><small>Total candidates</small><strong>{{ candidate_count }}</strong></div>
+<div class="stat"><small>Shortlisted</small><strong>{{ shortlisted_count }}</strong></div><div class="stat"><small>Screening method</small><strong class="small-value">Semantic + weighted</strong></div></div>
+<section class="panel"><div class="section-head"><div><p class="eyebrow">SCREENING HISTORY</p><h2>Recent job descriptions</h2></div><a class="btn secondary" href="{{ url_for('screen') }}">+ New job</a></div>
+{% if jobs %}<div class="job-list">{% for job in jobs %}<a class="job" href="{{ url_for('results',job_id=job.id) }}"><div><b>{{ job.title }}</b><small>{{ job.created_at }} · Skills: {{ job.required_skills }}</small></div><span>View ranking →</span></a>{% endfor %}</div>
+{% else %}<div class="empty"><h3>No screening sessions yet</h3><p>Create a job description and upload your first batch of resumes.</p><a href="{{ url_for('screen') }}" class="btn">Create screening</a></div>{% endif %}</section>
+{% endblock %}

@@ -1,0 +1,8 @@
+
+venv/
+.env
+.env.txt
+uploads/
+__pycache__/
+*.pyc
+.vscode/
